@@ -2,24 +2,41 @@
 
 Add some [vim-vinegar](https://github.com/tpope/vim-vinegar) flavor:
 
+- press `~` to jump into your home directory
 - press `-` to jump to the parent directory
   - keep bouncing up, up, up...
-- press `~` to jump into your home directory
+- press `.` to pre-populate the element at the end of a `:` command line
+  - e.g. press `.!chmod u+x` to get `:!chmod u+x /path/to/element`
 
 ```lua
+---Open parent DREX buffer and focus current file
+function _G.vinegar_parent()
+    local file = vim.fn.expand('%:p')
+    local path = vim.fn.fnamemodify(file, ':h')
+    require('drex').open_directory_buffer(path)
+    require('drex').focus_element(0, file)
+end
+
 local opts = { noremap = true, silent = true }
 vim.api.nvim_set_keymap('n', '~', '<CMD>Drex ~<CR>', opts)
-vim.api.nvim_set_keymap('n', '-', '<CMD>Drex %:p:h<CR>', opts)
+vim.api.nvim_set_keymap('n', '-', '<CMD>lua vinegar_parent()<CR>', opts)
 
 require('drex.config').configure {
     keybindings = {
         ['n'] = {
             ['~'] = '<CMD>Drex ~<CR>',
             ['-'] = '<CMD>lua require("drex").open_parent_directory()<CR>',
+            ['.'] = function()
+                local element = require('drex.utils').get_element(vim.api.nvim_get_current_line())
+                local left = vim.api.nvim_replace_termcodes('<left>', true, false, true)
+                vim.api.nvim_feedkeys(': ' .. element .. string.rep(left, #element + 1), 'n', true)
+            end,
         }
     }
 }
 ```
+
+> If you're already using Neovim version `0.7.0` you can map the `vinegar_parent` function directly using `vim.keymap.set` (see [here](https://github.com/neovim/neovim/pull/16591))
 
 ## Buffer list
 
