@@ -30,3 +30,28 @@ If you don't like this behavior add the following snippet to your configuration:
 ```lua
 vim.cmd('autocmd FileType drex setlocal nobuflisted')
 ```
+
+## Cursor column
+
+The `hide_cursor` configuration option will hide the cursor in DREX buffers by default via a custom `guicursor` setting. Maybe your terminal does not support this setting or you like to have the actual cursor as an additional marker for the current line. If you like this but also would like to keep the cursor at column 0 (to prevent it from "jumping around") you can use the following snippet
+
+```lua
+vim.cmd('autocmd CursorMoved <buffer> normal! 0')
+```
+
+> Save this snippet within your personal configuration in `ftplugin/drex.lua` for it to take effect
+
+As an alternative you can also use the `on_enter` option
+
+```lua
+require('drex.config').configure {
+    on_enter = function()
+        vim.cmd [[
+            augroup DrexCursor
+                autocmd! * <buffer>
+                autocmd CursorMoved <buffer> normal! 0
+            augroup END
+        ]]
+    end
+}
+```
