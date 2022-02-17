@@ -72,3 +72,33 @@ require('drex.config').configure {
     end
 }
 ```
+
+## Lualine setup
+
+Add a custom [lualine](https://github.com/nvim-lualine/lualine.nvim) configuration for DREX buffers which shows the current path and the number of elements in the DREX clipboard in the statusline
+
+![lualine](./imgs/lualine.png)
+
+```lua
+local function short_path()
+    local path = require('drex.utils').get_root_path(0)
+    return vim.fn.fnamemodify(path, ':~')
+end
+
+local function clipboard_entries()
+    return vim.tbl_count(require('drex.actions').clipboard)
+end
+
+local drex_extension = {
+    sections = {
+        lualine_a = { short_path },
+        lualine_z = { clipboard_entries }
+    },
+    filetypes = { 'drex' },
+}
+
+require('lualine').setup {
+    extensions = { drex_extension },
+    [...]
+}
+```
