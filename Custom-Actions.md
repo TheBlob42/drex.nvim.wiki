@@ -60,3 +60,46 @@ require('drex.config').configure {
     }
 }
 ```
+
+## Expand/Collapse all directories
+
+Expand or collapse (recursively) all directories of the current DREX buffer
+
+```lua
+config.configure {
+    keybindings = {
+        ['n'] = {
+            -- expand every directory in the current buffer
+            ['O'] = function()
+                local row = 1
+                while true do
+                    local line = vim.api.nvim_buf_get_lines(0, row - 1, row, false)[1]
+                    if utils.is_closed_directory(line) then
+                        drex.expand_element(0, row)
+                    end
+                    row = row + 1
+
+                    if row > vim.fn.line('$') then
+                        break
+                    end
+                end
+            end,
+            -- collapse every directory in the current buffer
+            ['C'] = function()
+                local row = 1
+                while true do
+                    local line = vim.api.nvim_buf_get_lines(0, row - 1, row, false)[1]
+                    if utils.is_open_directory(line) then
+                        drex.collapse_directory(0, row)
+                    end
+                    row = row + 1
+
+                    if row > vim.fn.line('$') then
+                        break
+                    end
+                end
+            end,
+        },
+    },
+}
+```
