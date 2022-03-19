@@ -9,12 +9,17 @@ Add some [vim-vinegar](https://github.com/tpope/vim-vinegar) flavor:
   - e.g. press `.!chmod u+x` to get `:!chmod u+x /path/to/element`
 
 ```lua
+local drex = require('drex')
+
 ---Open parent DREX buffer and focus current file
 function _G.vinegar_parent()
-    local file = vim.fn.expand('%:p')
-    local path = vim.fn.fnamemodify(file, ':h')
-    require('drex').open_directory_buffer(path)
-    require('drex').focus_element(0, file)
+    local path = vim.fn.expand('%:p')
+    if path == '' then
+        drex.open_directory_buffer() -- open at cwd
+    else
+        drex.open_directory_buffer(vim.fn.fnamemodify(path, ':h'))
+        drex.focus_element(0, path)
+    end
 end
 
 local opts = { noremap = true, silent = true }
