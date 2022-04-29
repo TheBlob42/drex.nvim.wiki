@@ -57,3 +57,11 @@ The fancy notifications are enabled by [nvim-notify](https://github.com/rcarriga
 - multi rename visual selection with `r` (clipboard with `R`)
 
 ![multi rename example](./imgs/multi_rename.gif)
+
+## Mark multiple elements
+
+Easily mark multiple elements which are visible in the current DREX buffer using `:g/<pattern>/DrexMark` (see `:help :g`). Afterwards you can easily operate on the marked elements, to for example delete (`D`) or rename (`R`) them
+
+For example to delete all `yaml` files in the current DREX buffer:
+
+![mark multiple elements example](./imgs/mark_multiple_elements.gif)
