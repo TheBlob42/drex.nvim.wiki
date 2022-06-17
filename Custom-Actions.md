@@ -103,3 +103,38 @@ config.configure {
     },
 }
 ```
+
+## Quick file/folder creation
+
+By default the `require('drex.actions').create()` function will take the path corresponding to the current cursor position to determine at which base path the new element should be created. In case the cursor is on a directory element you will be prompted with a choice of creating the element within that directory or on the same level as it
+
+In order to quicken this process you can pass a base path into the `create` function, for example:
+
+- use `a` to create the new element on the same level as the cursor
+- use `A` to create the new element within the directory the cursor is on
+    - in case it's not a directory create it on the same level instead
+
+```lua
+local utils = require('drex.utils')
+local actions = require('drex.actions')
+
+require('drex.config').configure {
+    keybindings = {
+        ['n'] = {
+            ['a'] = function()
+                local line = vim.api.nvim_get_current_line()
+                actions.create(utils.get_path(line))
+            end,
+            ['A'] = function()
+                local line = vim.api.nvim_get_current_line()
+                if utils.is_directory(line) then
+                    actions.create(utils.get_element(line) .. utils.path_separator)
+                else
+                    -- fallback to same level if element is not a directory
+                    actions.create(utils.get_path(line))
+                end
+            end,
+        }
+    }
+}
+```
