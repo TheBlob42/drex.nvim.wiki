@@ -4,6 +4,6 @@ DREX is not feature complete and despite bug fixes and refactoring there are sti
 - [ ] proper trash integration
   - see [gomi](https://github.com/b4b4r07/gomi) or [trash-cli](https://github.com/andreafrancia/trash-cli)
   - for a workaround see `Custom Actions`
-- [ ] proper highlighting for symlinks (check with `vim.loop.fs_lstat`)
+- [X] proper highlighting for symlinks (check with `vim.loop.fs_lstat`)
 - [ ] git status integration
 - [ ] popup to show available keybindings

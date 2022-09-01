@@ -1,5 +1,7 @@
 Welcome to the `drex.nvim` wiki
 
+> Note that the code examples where written for Neovim version > `0.7`
+
 ## Table of contents
 
 - configuration examples for special cases
