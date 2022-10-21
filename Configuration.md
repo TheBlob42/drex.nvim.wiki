@@ -29,7 +29,7 @@ require('drex.config').configure {
     keybindings = {
         ['n'] = {
             ['~'] = '<CMD>Drex ~<CR>',
-            ['-'] = '<CMD>lua require("drex").open_parent_directory()<CR>',
+            ['-'] = '<CMD>lua require("drex.elements").open_parent_directory()<CR>',
             ['.'] = function()
                 local element = require('drex.utils').get_element(vim.api.nvim_get_current_line())
                 local left = vim.api.nvim_replace_termcodes('<left>', true, false, true)
