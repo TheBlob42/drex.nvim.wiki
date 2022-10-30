@@ -7,5 +7,6 @@ Welcome to the `drex.nvim` wiki
 - configuration examples for special cases
 - code examples for different custom actions
 - showcase common flows and actions (GIFs)
+- example configurations by DREX users
 - ideas and todos
 - FAQ
