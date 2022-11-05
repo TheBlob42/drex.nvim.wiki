@@ -91,3 +91,25 @@ require('lualine').setup {
     [...]
 }
 ```
+
+## Only DREX buffers for the drawer
+
+Sometimes it can happen that a non-DREX buffer finds its way into the DREX drawer window. This is usually not really helpful as the drawer window is mostly too narrow to work on text files there. To prevent non-DREX buffers from "entering" the drawer window you can use the following autocommand:
+
+```lua
+vim.api.nvim_create_autocmd('BufEnter', {
+    group = vim.api.nvim_create_augroup('DrexDrawerWindow', {}),
+    pattern = '*',
+    callback = function(args)
+        if vim.api.nvim_get_current_win() == require('drex.drawer').get_drawer_window() then
+            local is_drex_buffer = require('drex.utils').is_drex_buffer
+            local prev_buf = vim.fn.bufnr('#')
+            if is_drex_buffer(prev_buf) and not is_drex_buffer(args.buf) then
+                vim.api.nvim_set_current_buf(prev_buf)
+            end
+        end
+    end
+})
+```
+
+> This will not restore your last cursor position unfortunately
