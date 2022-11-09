@@ -102,8 +102,12 @@ vim.api.nvim_create_autocmd('BufEnter', {
     pattern = '*',
     callback = function(args)
         if vim.api.nvim_get_current_win() == require('drex.drawer').get_drawer_window() then
-            local is_drex_buffer = require('drex.utils').is_drex_buffer
+            local is_drex_buffer = function(b)
+                local ok, syntax = pcall(vim.api.nvim_buf_get_option, b, 'syntax')
+                return ok and syntax == 'drex'
+            end
             local prev_buf = vim.fn.bufnr('#')
+
             if is_drex_buffer(prev_buf) and not is_drex_buffer(args.buf) then
                 vim.api.nvim_set_current_buf(prev_buf)
             end
