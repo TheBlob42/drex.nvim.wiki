@@ -110,10 +110,13 @@ vim.api.nvim_create_autocmd('BufEnter', {
 
             if is_drex_buffer(prev_buf) and not is_drex_buffer(args.buf) then
                 vim.api.nvim_set_current_buf(prev_buf)
+                vim.schedule(function()
+                    vim.cmd([['"]]) -- restore former cursor position
+                end)
             end
         end
     end
 })
 ```
 
-> This will not restore your last cursor position unfortunately
+> This will interfere with the `jumplist` and the `alternate-file`
