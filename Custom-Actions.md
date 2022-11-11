@@ -189,3 +189,40 @@ require('drex.config').configure {
 ```
 
 > Uncomment the two _OPTIONAL_ lines if you like the cursor to stay on the original directory (unlike the GIF)
+
+## "Better-Escape" for search
+
+Use a quick two key combination to cancel the current DREX search similar to [better-escape.vim](https://github.com/nvim-zh/better-escape.vim), [better-escape.nvim](https://github.com/max397574/better-escape.nvim) or [houdini.nvim](https://github.com/TheBlob42/houdini.nvim). If you're already using one of those plugins you might want to add the same functionality here.
+
+> Internally DREX search uses `getchar` so regular keybindings are not working here
+
+The following example code implements the `jk` sequence to exit the search
+
+```lua
+local timer = vim.loop.new_timer()
+
+require('drex.config').setup {
+    keybindings = {
+        ['n'] = {
+            ['/'] = function()
+                require('drex.actions.search').search {
+                    keybindings = {
+                        j = function(args)
+                            timer:start(vim.opt.timeoutlen:get(), 0, function()
+                                -- empty function
+                            end)
+                            return args.input .. 'j'
+                        end,
+                        k = function(args)
+                            if timer:get_due_in() and vim.endswith(args.input, 'j') then
+                                return true
+                            end
+                            return args.input .. 'k'
+                        end,
+                    }
+                }
+            end,
+        }
+    }
+}
+```
